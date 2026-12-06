@@ -93,3 +93,13 @@ def test_the_final_notebook_returns_every_list():
     ns = {}
     exec(src.split("\nimport ", 1)[0], ns)                 # the header: CASE, PART, ..., LISTS
     assert ".drop_source.txt.gz" in ns["LISTS"] and ".test_source.txt.gz" in ns["LISTS"]
+
+
+def test_friends_accounts_are_labels_in_the_repository(monkeypatch, tmp_path):
+    import re
+    assert all(re.fullmatch(r"friend-\d+", v) for v in kc.OWNERS.values())
+    monkeypatch.setattr(kc, "LOCAL_OWNERS", tmp_path / "none.json")
+    assert kc.owner("ciciot2023@0/16") == "friend-1"  # without the local file, the label itself
+    (tmp_path / "owners.json").write_text('{"friend-1": "someone"}', encoding="utf-8")
+    monkeypatch.setattr(kc, "LOCAL_OWNERS", tmp_path / "owners.json")
+    assert kc.owner("ciciot2023@0/16") == "someone" and kc.owner("ciciot2023@final/16") == kc.k.USER

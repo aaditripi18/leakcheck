@@ -144,8 +144,18 @@ def kernel(job: str) -> str:
     return "leakcheck-clean-" + case.replace(":", "-").replace("_", "-") + tail
 
 
+# Friends' accounts are not named in this public repository: OWNERS holds labels, and the Kaggle username behind
+# each label is read from scripts/kaggle_owners.local.json (git-ignored), e.g. {"friend-1": "<username>"}.
+LOCAL_OWNERS = Path(__file__).with_name("kaggle_owners.local.json")
+
+
+def accounts() -> dict:
+    return json.loads(LOCAL_OWNERS.read_text(encoding="utf-8")) if LOCAL_OWNERS.exists() else {}
+
+
 def owner(job: str) -> str:
-    return OWNERS.get(job, k.USER)
+    label = OWNERS.get(job)
+    return k.USER if label is None else accounts().get(label, label)
 
 
 def ref(job: str) -> str:

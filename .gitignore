@@ -17,3 +17,6 @@ splits/*.gz
 # per-part GPU search arrays (intermediate; the lists they produce are in splits/)
 results/kaggle/**/*.npz
 .coverage
+
+# the Kaggle usernames behind OWNERS' friend labels (scripts/kaggle_clean.py): kept off the public repo
+scripts/kaggle_owners.local.json

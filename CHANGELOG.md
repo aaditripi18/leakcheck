@@ -5,6 +5,15 @@ release may change check thresholds and report fields. Experiments and their
 decision rules are pre-registered in [PLAN.md](PLAN.md); results are generated
 into [docs/RESULTS.md](docs/RESULTS.md).
 
+## History rewrite, 2026-12-06 (package unchanged from 1.0.0)
+
+- The friends' Kaggle usernames in `scripts/kaggle_clean.py` are replaced by the
+  labels `friend-1` to `friend-4` throughout the history; the accounts behind
+  the labels are read from a git-ignored local file. 29 commits got new IDs;
+  [docs/commit-map.md](docs/commit-map.md) maps every old ID the ledger and the
+  docs cite to its new one. The `v1.0.0` and `clean-splits` tags point to the
+  rewritten commits; release assets are unchanged.
+
 ## Write-up, 2026-11-23 (package unchanged from 1.0.0)
 
 - E16: why every model is perfect on Edge-IIoTset. Normal rows write an empty
